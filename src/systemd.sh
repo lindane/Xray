@@ -3,6 +3,7 @@ install_service() {
     if [[ $is_alpine ]]; then
         case $1 in
         xray | v2ray)
+            mkdir -p $is_log_dir
             cat >/etc/init.d/$is_core <<EOF
 #!/sbin/openrc-run
 name="$is_core_name"
