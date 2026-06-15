@@ -1935,6 +1935,9 @@ main() {
         get_port
         msg $tmp_port
         ;;
+    count-config)
+        msg $(ls $is_conf_dir 2>/dev/null | sed '/dynamic-port-.*-link/d' | grep -c '\.json$')
+        ;;
     main)
         is_main_menu
         ;;
