@@ -10,6 +10,12 @@ is_dns_list=(
 dns_set() {
     if [[ $1 ]]; then
         case ${1,,} in
+        show)
+            local _dns_val
+            _dns_val=$(jq -r '.dns.servers[0] // empty' $is_config_json)
+            msg "${_dns_val:-none}"
+            return 0
+            ;;
         11 | 1111)
             is_dns_use=${is_dns_list[0]}
             ;;
