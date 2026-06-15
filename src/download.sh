@@ -36,6 +36,11 @@ download() {
         download_file
         unzip -qo $tmpfile -d $is_core_dir/bin
         chmod +x $is_core_bin
+        if ! $is_core_bin version &>/dev/null; then
+            rm -f $is_core_bin
+            rm -rf $tmpdir
+            err "\n下载的 ${name} 无法运行, 当前架构: ${is_core_arch}\n"
+        fi
         ;;
     sh)
         name="$is_core_name 脚本"
