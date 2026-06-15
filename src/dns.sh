@@ -32,6 +32,15 @@ dns_set() {
                 ask string is_dns_use "请输入 DNS: "
             fi
             ;;
+        show)
+            is_dns_now=$(jq -r '.dns.servers[0] // empty' $is_config_json 2>/dev/null)
+            if [[ $is_dns_now ]]; then
+                msg "\n当前 DNS: $(_green $is_dns_now)\n"
+            else
+                msg "\n当前 DNS: $(_red none)\n"
+            fi
+            return
+            ;;
         none)
             is_dns_use=none
             ;;
