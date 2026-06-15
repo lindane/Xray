@@ -1931,6 +1931,15 @@ main() {
     reinstall)
         get $1
         ;;
+    count-config)
+        if [[ -d $is_conf_dir ]]; then
+            local _count
+            _count=$(ls "$is_conf_dir" 2>/dev/null | grep '\.json$' | grep -v '^dynamic-port-.*-link\.json$' | wc -l)
+            msg $(echo $_count | tr -d ' ')
+        else
+            msg 0
+        fi
+        ;;
     get-port)
         get_port
         msg $tmp_port
