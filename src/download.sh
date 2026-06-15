@@ -36,6 +36,10 @@ download() {
         download_file
         unzip -qo $tmpfile -d $is_core_dir/bin
         chmod +x $is_core_bin
+        if ! $is_core_bin version >/dev/null 2>&1; then
+            rm -f $is_core_bin
+            err "\n${is_core_bin} 无法运行, 当前架构: ${is_core_arch}. 请确认 Release 资产与本机架构匹配.\n"
+        fi
         ;;
     sh)
         name="$is_core_name 脚本"
